@@ -1,39 +1,164 @@
-# Statistical-Inference-Cat-One
+# MDS5113-Statistical-Inference-CAT1
 
-## Course
-Mathematical Statistics and Data Analytics / Statistical Inference for Data
-Science (MDA 5201 / MDS 5113), CAT ONE.
+R scripts and statistical analyses for **MDS 5113 Statistical Inference,
+Continuous Assessment Test 1**. The project uses datasets from the `ISwR` R
+package and produces printed results in the terminal and PNG plots in
+`plots/`.
 
 ## Questions covered
-1. `react` - normality and a one-sample t test for a mean of zero.
-2. `vitcap` - comparison of vital capacity for two groups, a 99% confidence
-   interval for the difference, and possible confounding.
-3. `intake` - graphical checks of paired t-test assumptions.
-6. `rmr` - metabolic rate versus body weight, linear regression, prediction
-   at 70 kg, and a 95% confidence interval for the slope.
-8. `malaria` - log-transformed antibody level versus age and peculiar features.
 
-All data come from the `ISwR` R package.
+| Question | Dataset | Analysis | Output script |
+|---|---|---|---|
+| 1 | `react` | Normality checks and a one-sample t test for a mean of zero | `R/q1_react.R` |
+| 2 | `vitcap` | Two-group comparison, 99% confidence interval, and confounding analysis | `R/q2_vitcap.R` |
+| 3 | `intake` | Graphical checks of paired t-test assumptions | `R/q3_intake.R` |
+| 6 | `rmr` | Linear regression of metabolic rate on body weight | `R/q6_rmr.R` |
+| 8 | `malaria` | Log-transformed antibody level versus age | `R/q8_malaria.R` |
 
-## Install requirements
+## Requirements
+
+- R 4.0 or newer
+- R package `ISwR`
+- Windows PowerShell or Command Prompt
+
+Install the required package from an R console:
+
 ```r
 install.packages("ISwR")
 ```
 
-## Run
-Open the project folder in VS Code and run:
+The setup script [R/00_setup.R](R/00_setup.R) also installs `ISwR`
+automatically if it is missing.
+
+## Prepare and run the project
+
+Open a terminal in the project folder, for example:
+
+```powershell
+cd "D:\apps\MDS 5113 Statistical-Inference Cat1"
+```
+
+The main script runs every question in the required order:
+
+```powershell
+Rscript -e "source('main.R')"
+```
+
+The equivalent command in an R console is:
 
 ```r
 source("main.R")
 ```
 
-Run `source("R/00_setup.R")` before executing an individual question file.
+## Run setup and individual question scripts
+
+Always run the setup script before an individual question script. Each question
+loads the required data and saves its plots to `plots/`.
+
+### Question 1
+
+PowerShell:
+
+```powershell
+Rscript -e "source('R/00_setup.R'); source('R/q1_react.R')"
+```
+
+R console:
+
+```r
+source("R/00_setup.R")
+source("R/q1_react.R")
+```
+
+### Question 2
+
+PowerShell:
+
+```powershell
+Rscript -e "source('R/00_setup.R'); source('R/q2_vitcap.R')"
+```
+
+R console:
+
+```r
+source("R/00_setup.R")
+source("R/q2_vitcap.R")
+```
+
+### Question 3
+
+PowerShell:
+
+```powershell
+Rscript -e "source('R/00_setup.R'); source('R/q3_intake.R')"
+```
+
+R console:
+
+```r
+source("R/00_setup.R")
+source("R/q3_intake.R")
+```
+
+### Question 6
+
+PowerShell:
+
+```powershell
+Rscript -e "source('R/00_setup.R'); source('R/q6_rmr.R')"
+```
+
+R console:
+
+```r
+source("R/00_setup.R")
+source("R/q6_rmr.R")
+```
+
+Question 6 prints the regression summary, fitted equation, 70 kg prediction,
+95% confidence interval for the mean response, 95% prediction interval, and
+95% confidence interval for the slope.
+
+### Question 8
+
+PowerShell:
+
+```powershell
+Rscript -e "source('R/00_setup.R'); source('R/q8_malaria.R')"
+```
+
+R console:
+
+```r
+source("R/00_setup.R")
+source("R/q8_malaria.R")
+```
+
+## Generated files
+
+- `plots/Q1_normality_plots.png`
+- `plots/Q2_boxplots.png`
+- `plots/Q2_vitalcap_vs_age.png`
+- `plots/Q3_paired_assumption_plots.png`
+- `plots/Q6_scatter.png`
+- `plots/Q6_fit_with_bands.png`
+- `plots/Q6_diagnostics.png`
+- `plots/Q8_scatter.png`
+- `plots/Q8_diagnostics.png`
+- `plots/Q8_scatter_by_malaria.png`
+
+The scripts print their numerical results to the terminal. To create the Word
+or PDF report, copy the relevant terminal output and figures from `plots/`
+into `report/`.
 
 ## Folder layout
-- `R/00_setup.R` installs and loads `ISwR`, creates `plots/`, defines
-  `show_and_save()`, and defines `alpha`.
-- `R/q1_react.R`, `R/q2_vitcap.R`, `R/q3_intake.R`, `R/q6_rmr.R`, and
-  `R/q8_malaria.R` contain the five requested question solutions.
-- `main.R` sources the setup and question files in run order.
-- `plots/` contains the output PNG files created automatically.
-- `report/` is reserved for the Word or PDF write-up.
+
+- `R/00_setup.R` - loads `ISwR`, creates `plots/`, and defines `show_and_save()`.
+- `R/q1_react.R` - Question 1 analysis.
+- `R/q2_vitcap.R` - Question 2 analysis.
+- `R/q3_intake.R` - Question 3 analysis.
+- `R/q6_rmr.R` - Question 6 analysis.
+- `R/q8_malaria.R` - Question 8 analysis.
+- `main.R` - runs setup and all five question scripts.
+- `plots/` - PNG plots generated by the scripts.
+- `report/` - place for the Word or PDF report.
