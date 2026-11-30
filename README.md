@@ -13,7 +13,7 @@ package and produces printed results in the terminal and PNG plots in
 | 2 | `vitcap` | Two-group comparison, 99% confidence interval, and confounding analysis | `R/q2_vitcap.R` |
 | 3 | `intake` | Graphical checks of paired t-test assumptions | `R/q3_intake.R` |
 | 6 | `rmr` | Linear regression of metabolic rate on body weight | `R/q6_rmr.R` |
-| 8 | `malaria` | Log-transformed antibody level versus age | `R/q8_malaria.R` |
+| 8 | `malaria` | Log-transformed antibody level versus age, with malaria-status tests | `R/q8_malaria.R` |
 
 ## Requirements
 

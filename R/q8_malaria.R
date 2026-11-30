@@ -47,14 +47,23 @@ q8_fit <- lm(logab ~ age, data = mal)
 print(summary(q8_fit))
 print(confint(q8_fit))
 
-# ---- Step 8.5: Residual diagnostics ----
+# ---- Step 8.5: Test malaria status ----
+cat("\n-- Step 8.5: Malaria status tests --\n")
+q8_mal_ttest <- t.test(logab ~ mal, data = mal)
+print(q8_mal_ttest)
+
+q8_adj_fit <- lm(logab ~ age + mal, data = mal)
+cat("\nAdjusted model: log(ab) ~ age + mal\n")
+print(summary(q8_adj_fit))
+
+# ---- Step 8.6: Residual diagnostics ----
 q8_diag <- function() {
   par(mfrow = c(2, 2)); plot(q8_fit); par(mfrow = c(1, 1))
 }
 show_and_save("Q8_diagnostics", q8_diag)
 
-# ---- Step 8.6: Look for anything peculiar ----
-cat("\n-- Step 8.6: Checks for peculiar features --\n")
+# ---- Step 8.7: Look for anything peculiar ----
+cat("\n-- Step 8.7: Checks for peculiar features --\n")
 min_val <- min(mal$logab, na.rm = TRUE)
 n_floor <- sum(mal$logab == min_val, na.rm = TRUE)
 cat(sprintf("Minimum log(ab) = %.3f; %d of %d observations sit at this minimum.\n",
@@ -65,17 +74,32 @@ cat("Missing values per column:\n"); print(colSums(is.na(mal)))
 # Does a quadratic term fit better than a straight line?
 q8_quad <- lm(logab ~ age + I(age^2), data = mal)
 cat("\nLinear vs quadratic model (F test):\n")
-print(anova(q8_fit, q8_quad))
+q8_curve_test <- anova(q8_fit, q8_quad)
+print(q8_curve_test)
 
-# ---- Step 8.7: Interpretation ----
-cat("\n-- Step 8.7: Interpretation --\n")
+# ---- Step 8.8: Interpretation ----
+cat("\n-- Step 8.8: Interpretation --\n")
 q8_sum <- summary(q8_fit)
 cat(sprintf("Slope for age = %.4f, p = %.4g, R-squared = %.3f\n",
             coef(q8_fit)[2], q8_sum$coefficients[2, 4], q8_sum$r.squared))
+q8_adj_sum <- summary(q8_adj_fit)
+q8_mal_coef <- coef(q8_adj_fit)["mal"]
+q8_mal_p <- q8_adj_sum$coefficients["mal", "Pr(>|t|)"]
+cat(sprintf(
+  "Malaria status: Welch t-test p = %.4g; adjusted coefficient = %.4f, p = %.4g.\n",
+  q8_mal_ttest$p.value, q8_mal_coef, q8_mal_p
+))
+if (q8_mal_p < alpha) {
+  cat("Malaria status is significantly associated with log antibody level ",
+      "after adjusting for age.\n", sep = "")
+} else {
+  cat("Malaria status may be related to log antibody level, but the evidence ",
+      "is not statistically significant after adjusting for age.\n", sep = "")
+}
 cat("WHAT TO LOOK FOR IN THE PLOT / OUTPUT ABOVE:\n",
-    " - A cluster of points at the lowest log(ab) value (a detection\n",
-    "   floor): values are censored, not truly continuous.\n",
-    " - A non-linear pattern (compare the lowess curve with the line).\n",
+    sprintf(" - %d of %d observations are at the minimum log(ab); a single minimum does not establish a detection floor.\n",
+            n_floor, nrow(mal)),
+    " - Compare the lowess curve with the fitted line; the quadratic-model test is printed above.\n",
     " - Non-constant spread of residuals / non-normal residuals in the\n",
     "   diagnostic plots.\n",
     " If any are present, a simple straight-line fit is questionable and\n",
